@@ -1,8 +1,8 @@
 name: Daily Crypto Price ETL
 
 on:
-  schedule:
-    - cron: "0 3 * * *" # runs daily at 3:00 AM UTC
+  #schedule:
+  #- cron: "0 3 * * *" # runs daily at 3:00 AM UTC
   workflow_dispatch: # lets you trigger it manually too, for testing
 
 jobs:
