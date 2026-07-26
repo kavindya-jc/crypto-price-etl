@@ -33,16 +33,16 @@ CoinGecko API  →  Python (requests)  →  pandas (clean)  →  boto3  →  AWS
 ## Screenshots
 
 **GitHub Actions — successful scheduled run**
-![GitHub Actions successful run](actions-success-run.png)
+![GitHub Actions successful run](Screenshots/actions-success-run.PNG)
 
 **Workflow logs — pipeline stages executing**
-![Workflow execution logs](actions-run-logs.png)
+![Workflow execution logs](Screenshots/actions-run-logs.PNG)
 
 **S3 bucket — uploaded CSV with timestamp**
-![S3 bucket with uploaded file](s3-bucket-upload.png)
+![S3 bucket with uploaded file](Screenshots/s3-bucket-upload.PNG)
 
 **GitHub Secrets — configured for the workflow**
-![GitHub repository secrets](github-secrets-config.png)
+![GitHub repository secrets](Screenshots/github-secrets-config.PNG)
 
 ## Setup / Run Locally
 
