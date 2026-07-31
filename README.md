@@ -1,10 +1,14 @@
-# Real-Time Crypto Price Ingestion (Batch ETL)
+# Automated Daily Crypto Price Ingestion (Batch ETL)
 
-A batch ETL pipeline that fetches live cryptocurrency prices, cleans them, and lands them in AWS S3 — automated daily via GitHub Actions.
+A batch ETL pipeline that fetches daily cryptocurrency prices, cleans them, and lands them in AWS S3 — automated daily via GitHub Actions.
 
 ## The Scenario
 
-A financial firm wants to track the daily prices of the top 5 cryptocurrencies to analyze market trends over time. This project builds the automated pipeline that makes that possible — from live API data to cloud storage, with zero manual steps once deployed.
+A financial firm wants to analyze long-term market trends over time by tracking the daily closing prices of the top 5 cryptocurrencies. This project builds the automated batch pipeline that makes that possible - transforming raw API data into structured cloud storage with zero manual steps once deployed.
+
+## Engineering Design Choices
+
+Why Batch over Streaming? While crypto prices fluctuate second-by-second, our business goal is long-term, macro-trend analysis over months and years. Building a real-time streaming architecture (like Kafka or Kinesis) would introduce unnecessary infrastructure costs and operational overhead. A daily batch snapshot is the most efficient and cost-effective approach for historical trend analysis.
 
 ## Architecture
 
@@ -25,7 +29,7 @@ CoinGecko API  →  Python (requests)  →  pandas (clean)  →  boto3  →  AWS
 
 ## How It Works
 
-1. **Extract** — Pulls the top 5 cryptocurrencies by market cap from CoinGecko's free public API.
+1. **Extract** — Pulls the top 5 cryptocurrencies by market cap daily from CoinGecko's free public API.
 2. **Transform** — Cleans the raw API response down to just `Currency Name`, `Current Price (USD)`, and `Timestamp` using pandas.
 3. **Load** — Uploads the resulting CSV file to an AWS S3 bucket via boto3.
 4. **Automate** — A GitHub Actions workflow runs the full pipeline daily on a schedule (also triggerable manually for testing).
